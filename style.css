@@ -1,0 +1,65 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+.container {
+    display: block;
+    justify-content: center; 
+    align-items: center;     
+    height: 100vh;  
+    margin-left: 500px;     
+}
+
+.Namecontainer{
+    margin: 25px;
+}
+
+.Markcontainer{
+    margin: 25px;
+}
+
+input{
+    width: 200px;
+    padding: 12px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+table {
+    border-collapse: separate;   
+    border-spacing: 0;           
+    background-color: aqua;
+    margin: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+th, td {
+    border: 2px solid #ffffff;   
+    padding: 12px 20px;
+
+}
+button{
+    width: 250px;
+    padding: 12px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-left: 30px;
+    color: white;
+    font-size: larger;
+    background-color: rgb(0, 132, 255);
+    border-radius: 10px;
+}
+label{
+    font-size: 30px;
+    font-weight: 1000;
+}
+button:hover{
+    background-color: blue;
+}

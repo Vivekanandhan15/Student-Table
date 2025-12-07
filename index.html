@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+    <div class="Input_section">
+        <div  class="Namecontainer">
+            <label for="Name">Name :</label>
+            <input type="text" name="Name" id="Name" placeholder="Enter Your Name"><br>
+        </div>
+        <div class="Markcontainer">
+        <label for="Marks">Marks :</label>
+        <input type="number" name="Marks" id="Marks" placeholder="Enter Your Marks">
+        </div>
+        <div class="btn">
+            <button type="submit" id="submit">Add Name</button>
+        </div>
+    </div>
+        <table>
+            <thead>
+                <th>Name</th>
+                <th>Marks</th>
+                <th>Actions</th>
+            </thead>
+            <tbody class="tbody">
+                <!-- <td>1</td>
+                <td>2</td>
+                <td>3</td> -->
+            </tbody>
+        </table>
+    </div>
+    <script>
+        const tbody = document.querySelector(".tbody");
+        let studentList = [];
+
+        const addrow = document.getElementById("submit");
+
+        addrow.addEventListener("click", () => {
+            const Nameval = document.getElementById("Name").value.trim();
+            const Marksval = document.getElementById("Marks").value.trim();
+
+        if (!Nameval || !Marksval) {
+            alert("Enter both name and marks!");
+            return;
+        }
+
+        studentList.push({ Name: Nameval, Mark: Marksval });
+
+        const newrow = document.createElement("tr");
+        newrow.innerHTML = `
+            <td>${Nameval}</td>
+            <td>${Marksval}</td>
+            <td>
+                <button class="editBtn">Edit</button>
+                <button class="deleteBtn">Delete</button>
+            </td>`;
+
+        tbody.appendChild(newrow);
+
+        document.getElementById("Name").value = "";
+        document.getElementById("Marks").value = "";
+    });
+
+
+        tbody.addEventListener("click", (e) => {
+        const target = e.target;
+        const row = target.closest("tr");
+        const index = [...tbody.children].indexOf(row);
+
+        if (target.classList.contains("deleteBtn")) {
+            studentList.splice(index, 1);
+            row.remove();
+        }
+
+        if (target.classList.contains("editBtn")) {
+            document.getElementById("Name").value = studentList[index].Name;
+            document.getElementById("Marks").value = studentList[index].Mark;
+            editIndex = index;
+            addrow.textContent = "Update"; 
+        }
+    });
+
+
+</script>
+</body>
+</html>
+
